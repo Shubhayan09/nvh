@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nirvaah 2025</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-image">
+                <img src="w-1.jpeg" alt="Nirvaah 2025 Logo">
+            </div>
+        </header>
+
+        <div class="tabs">
+            <div class="tab active" data-vertical="management">Sustainable Management Team</div>
+            <div class="tab" data-vertical="marketing">Sustainable Marketing & PR Team</div>
+            <div class="tab" data-vertical="sustainable-pr">Sustainable Finance Team</div>
+        </div>
+
+        <div class="leaderboard">
+            <table>
+                <thead>
+                    <tr>
+                        <th width="15%">Rank</th>
+                        <th width="65%">Team</th>
+                        <th width="20%">Trend</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                    <!-- Data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            <p>© 2025 Nirvaah By SDG</p>
+        </footer>
+    </div>
+
+    <!-- Firebase App (core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <!-- Firebase Database -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>// Domain display workaround
+        document.addEventListener('DOMContentLoaded', function() {
+            // Custom domain configuration
+            const customDomain = "Nirvaah2025.com";
+            
+            // Update page title
+            const originalTitle = document.title;
+            document.title = originalTitle + " | " + customDomain;
+            
+            // Update the domain text in footer
+            const domainLink = document.getElementById('domain-link');
+            if (domainLink) {
+                domainLink.textContent = customDomain;
+            }
+            
+            // Use History API to modify the URL display
+            try {
+                const newUrl = window.location.origin + '/';
+                window.history.replaceState({}, document.title, newUrl);
+                
+                // Update the browser's address bar to show the custom domain
+                // This is a visual trick and doesn't change the actual domain
+                const updateAddressBar = function() {
+                    const displayUrl = "https://" + customDomain;
+                    window.history.replaceState({}, document.title, displayUrl);
+                };
+                
+                // Run after a short delay to ensure page is loaded
+                setTimeout(updateAddressBar, 100);
+            } catch (e) {
+                console.log("Domain display workaround:", e.message);
+            }
+            
+            // Add click event to domain display
+            const domainDisplay = document.getElementById('domain-display');
+            if (domainDisplay) {
+                domainDisplay.addEventListener('click', function() {
+                    alert(`Welcome to ${customDomain}\n\nThis is a visual workaround for demonstration purposes.`);
+                });
+            }
+        });</script>
+
+    <script src="script.js"></script>
+</body>
+</html>
